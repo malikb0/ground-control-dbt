@@ -1,0 +1,17 @@
+version: 2
+
+exposures:
+  - name: flight_director_console
+    label: Flight Director console
+    type: dashboard
+    description: >
+      The console the Flight Director watches during ops: subsystem health, the
+      deep-space anomaly log, and the partner thermal report. Everything this
+      pipeline builds lands here — change a model upstream and this is what
+      breaks first.
+    owner:
+      name: Flight Director
+    depends_on:
+      - ref('gold_subsystem_health')
+      - ref('gold_anomaly_log')
+      - ref('gold_thermal_report')

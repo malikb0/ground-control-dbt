@@ -1,0 +1,16 @@
+unit_raw,unit_canonical
+degC,degC
+C,degC
+K,K
+V,V
+volts,V
+%,%
+pct,%
+ppm,ppm
+kN,kN
+arcsec,arcsec
+deg/h,deg/h
+dBm,dBm
+kbps,kbps
+kbit/s,kbps
+Mbps,Mbps

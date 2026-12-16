@@ -1,0 +1,15 @@
+subsystem_code,channel,unit,nominal_min,nominal_max
+ENG,thrust,kN,40,60
+ENG,chamber_temp,degC,200,320
+NAV,star_tracker,arcsec,0,15
+NAV,gyro_drift,deg/h,0,0.05
+COMMS,signal_strength,dBm,-90,-60
+COMMS,bitrate,kbps,100,900
+PWR,bus_voltage,V,26,29
+PWR,battery_temp,degC,0,35
+LIFE,o2_pct,%,19,23
+LIFE,co2_ppm,ppm,300,5000
+SCI,detector_temp,K,70,95
+SCI,data_rate,Mbps,1,40
+THERM,radiator_temp,degC,-40,60
+GNC,attitude_err,deg,0,1.5

@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: bronze_telemetry
+    description: Raw telemetry as received from the downlink, before cleaning.
+    columns:
+      - name: event_id
+        description: Identifier assigned by the spacecraft for each telemetry event.
+        tests:
+          - not_null
+
+  - name: silver_events
+    description: >
+      Clean, typed telemetry joined to subsystem metadata. One row per event,
+      with a single is_anomaly flag. The trusted source for everything downstream.
+    columns:
+      - name: event_id
+        description: Unique telemetry event identifier.
+        tests:
+          - unique
+          - not_null
+      - name: subsystem_code
+        description: Canonical subsystem code (foreign key to bronze_subsystems).
+        tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_subsystems')
+              field: subsystem_code
+      - name: status_clean
+        description: Normalised status — NOMINAL, WARNING, CRITICAL, or UNKNOWN.
+        tests:
+          - accepted_values:
+              values: ['NOMINAL', 'WARNING', 'CRITICAL', 'UNKNOWN']
+      - name: is_anomaly
+        description: True when the reading is out of range or the status is not NOMINAL.
+
+  - name: gold_subsystem_health
+    description: Anomaly counts and rates per subsystem, ordered by trouble.
+
+  - name: gold_thermal_report
+    description: >
+      Average temperature per subsystem and channel, in both °C and °F. The
+      Fahrenheit column is produced by the celsius_to_fahrenheit macro —
+      the conversion rule lives in exactly one place.
+
+  - name: gold_anomaly_log
+    description: >
+      Append-only log of every anomalous event, built incrementally: after the
+      first run, only events newer than the newest row already held are processed.
+    columns:
+      - name: event_id
+        description: Unique telemetry event identifier, copied from silver_events.
+        tests:
+          - unique
+          - not_null
+
+seeds:
+  - name: relay_stations
+    description: >
+      The deep-space relay network: station, class, calibrated range, and
+      status. A slowly-changing dimension — relay_station_snapshot remembers
+      every past configuration.
+    columns:
+      - name: station_code
+        description: Unique relay station identifier.
+        tests:
+          - unique
+          - not_null

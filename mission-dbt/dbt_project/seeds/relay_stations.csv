@@ -1,0 +1,6 @@
+station_code,station_name,station_class,range_km,status
+RLY-01,Farpoint,deep,4200000,OPERATIONAL
+RLY-02,Meridian,deep,3800000,OPERATIONAL
+RLY-03,Halo,medium,900000,STANDBY
+RLY-04,Kepler Ridge,medium,1200000,OPERATIONAL
+RLY-05,Lowland,medium,600000,OPERATIONAL

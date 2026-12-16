@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground Control · Reference</title>
+<style>
+/* Ground Control — printable handbook stylesheet.
+   Self-contained, space-themed, prints clean on A4 with no scrollbars. */
+
+:root {
+  --ink: #171a2b;
+  --muted: #5b6478;
+  --line: #d7dce8;
+  --paper: #fbfcff;
+  --accent: #3b4cca;         /* signal indigo */
+  --accent-soft: #e9ecfb;
+  --cyan: #0e7490;
+  --cyan-soft: #e0f5f9;
+  --green: #1f7a4d;
+  --green-soft: #e4f4ec;
+  --red: #b42318;
+  --red-soft: #fdecea;
+  --amber: #a16207;
+  --amber-soft: #fdf3d7;
+  --bronze: #b07d3a;
+  --silver: #64748b;
+  --gold: #b59a1e;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  --sans: ui-sans-serif, "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+  --serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0 auto;
+  max-width: 52rem;
+  padding: 3rem 1.25rem 6rem;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--serif);
+  line-height: 1.65;
+}
+
+/* ---------- Cover ---------- */
+.cover { margin-bottom: 3.5rem; padding-bottom: 2rem; border-bottom: 3px double var(--line); }
+.cover .kicker { font-family: var(--mono); font-size: .78rem; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 .7rem; }
+.cover h1 { font-size: 2.7rem; line-height: 1.08; margin: 0 0 .5rem; letter-spacing: -.01em; }
+.cover .subtitle { font-size: 1.15rem; color: var(--muted); margin: 0; max-width: 40rem; }
+.cover .meta { margin-top: 1.2rem; font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4 { line-height: 1.25; }
+.chapter-kicker { font-family: var(--mono); font-size: .72rem; letter-spacing: .28em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 .35rem; }
+h1 { font-size: 2.15rem; margin: 2.2rem 0 1.4rem; letter-spacing: -.015em; }
+.chapter > h1:first-child { margin-top: .1rem; padding-bottom: .6rem;
+  border-bottom: 3px solid var(--accent-soft); }
+h2 { font-size: 1.5rem; margin: 2.6rem 0 1rem; padding-left: .85rem;
+     border-bottom: 0; position: relative; }
+h2::before { content: ""; position: absolute; left: 0; top: .12em; bottom: .12em;
+  width: .3rem; border-radius: 3px; background: var(--accent); }
+.toc h2::before { content: none; }
+h3 { font-size: 1.2rem; margin: 2rem 0 .7rem; color: var(--accent);
+     border-left: 3px solid var(--accent-soft); padding-left: .6rem; }
+h4 { font-size: 1.04rem; margin: 1.4rem 0 .5rem; }
+p { margin: .75rem 0; }
+a { color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+ul, ol { padding-left: 1.5rem; }
+li { margin: .3rem 0; }
+li::marker { color: var(--accent); }
+blockquote { margin: 1rem 0; padding: .5rem 1rem; color: var(--muted);
+  border-left: 4px solid var(--line); background: #f6f8ff; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: .95rem; }
+thead th { background: var(--accent-soft); text-align: left; }
+th, td { border: 1px solid var(--line); padding: .5rem .7rem; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f7f9ff; }
+code { font-family: var(--mono); font-size: .88em; background: #eef1f8;
+       padding: .1em .35em; border-radius: 4px; }
+
+/* ---------- Code: LIGHT theme (ink-friendly), wraps, never scrolls ---------- */
+.codehilite, pre {
+  margin: 1.1rem 0; padding: .85rem 1.1rem; border-radius: 10px;
+  background: #f6f8fa; color: #1f2328; border: 1px solid #d8dee4;
+  font-size: .84rem; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+  overflow: visible;
+}
+pre, pre code { white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; color: inherit; }
+.codehilite pre { margin: 0; padding: 0; border: 0; background: none; }
+/* token colours are supplied by Pygments (light style) and inlined by the builder */
+
+/* ---------- Callouts ---------- */
+.callout { margin: 1.3rem 0; padding: .85rem 1.1rem; border-radius: 10px;
+  border: 1px solid var(--line); border-left-width: 6px; background: #f8faff; }
+.callout-title { margin: 0 0 .4rem; font-weight: 700; font-size: .95rem;
+  font-family: var(--sans); letter-spacing: .02em; }
+.callout > :last-child { margin-bottom: 0; }
+.callout-concept   { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout-gotcha    { border-left-color: var(--red);    background: var(--red-soft); }
+.callout-try       { border-left-color: var(--cyan);   background: var(--cyan-soft); }
+.callout-quiz      { border-left-color: var(--amber);  background: var(--amber-soft); }
+.callout-checkpoint{ border-left-color: var(--green);  background: var(--green-soft); }
+.callout-story     { border-left-color: var(--accent); background: #eef1ff; }
+.callout-note      { border-left-color: var(--silver); background: #f4f6f9; }
+
+/* ---------- Stage cards (raw / clean / gold) ---------- */
+.stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.2rem 0; }
+.stage { border-radius: 10px; padding: .8rem 1rem; border: 1px solid var(--line); }
+.stage h4 { margin: 0 0 .3rem; font-family: var(--sans); }
+.stage p { margin: 0; font-size: .9rem; color: var(--muted); }
+.stage-raw   { background: #fbf3e8; border-color: var(--bronze); }
+.stage-clean { background: #f1f5f9; border-color: var(--silver); }
+.stage-gold  { background: #fbf7dd; border-color: var(--gold); }
+
+/* Generic card grid (authored with ::: cards) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: .8rem; margin: 1.2rem 0; }
+.card { border-radius: 10px; padding: .8rem 1rem; border: 1px solid var(--line);
+  background: #f8faff; }
+.card h4 { margin: 0 0 .3rem; font-family: var(--sans); font-size: 1rem; }
+.card p { margin: 0; font-size: .9rem; color: var(--muted); }
+
+/* ---------- Diagrams ---------- */
+figure.diagram { margin: 1.4rem 0; text-align: center; }
+figure.diagram svg { max-width: 100%; height: auto; }
+
+/* ---------- TOC ---------- */
+.toc { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.5rem;
+  background: #f6f8ff; }
+.toc h2 { margin-top: 0; border: 0; font-size: 1.15rem; padding-left: 0; }
+.toc ol { margin: 0; padding-left: 1.3rem; }
+.toc li { margin: .3rem 0; }
+.toc a { border: 0; display: flex; align-items: baseline; gap: .4rem; }
+.toc a::after { content: ""; flex: 1; border-bottom: 1px dotted var(--line);
+  transform: translateY(-.2em); }
+.toc .toc-l3 { font-size: .9rem; color: var(--muted); margin-left: 1.1rem; }
+
+/* ---------- Print ---------- */
+@media print {
+  html { font-size: 11.5pt; }
+  body { max-width: none; padding: 0; background: #fff; }
+  @page { size: A4; margin: 16mm 15mm; }
+  .chapter { break-before: page; }
+  h2, h3 { break-after: avoid; }
+  .callout, table, pre, .codehilite, figure.diagram, .stages, .stage { break-inside: avoid; }
+  a { color: inherit; border: 0; }
+  .no-print { display: none !important; }
+  thead { display: table-header-group; }
+  .codehilite, pre { overflow: visible !important; }
+}
+
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #8F5902; font-style: italic } /* Comment */
+.codehilite .err { color: #A40000; border: 1px solid #EF2929 } /* Error */
+.codehilite .g { color: #000 } /* Generic */
+.codehilite .k { color: #204A87; font-weight: bold } /* Keyword */
+.codehilite .l { color: #000 } /* Literal */
+.codehilite .n { color: #000 } /* Name */
+.codehilite .o { color: #CE5C00; font-weight: bold } /* Operator */
+.codehilite .x { color: #000 } /* Other */
+.codehilite .p { color: #000; font-weight: bold } /* Punctuation */
+.codehilite .ch { color: #8F5902; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #8F5902; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #8F5902; font-style: italic } /* Comment.Preproc */
+.codehilite .cpf { color: #8F5902; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #8F5902; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #8F5902; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A40000 } /* Generic.Deleted */
+.codehilite .ge { color: #000; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #000; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #EF2929 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #00A000 } /* Generic.Inserted */
+.codehilite .go { color: #000; font-style: italic } /* Generic.Output */
+.codehilite .gp { color: #8F5902 } /* Generic.Prompt */
+.codehilite .gs { color: #000; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #A40000; font-weight: bold } /* Generic.Traceback */
+.codehilite .kc { color: #204A87; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #204A87; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #204A87; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #204A87; font-weight: bold } /* Keyword.Pseudo */
+.codehilite .kr { color: #204A87; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #204A87; font-weight: bold } /* Keyword.Type */
+.codehilite .ld { color: #000 } /* Literal.Date */
+.codehilite .m { color: #0000CF; font-weight: bold } /* Literal.Number */
+.codehilite .s { color: #4E9A06 } /* Literal.String */
+.codehilite .na { color: #C4A000 } /* Name.Attribute */
+.codehilite .nb { color: #204A87 } /* Name.Builtin */
+.codehilite .nc { color: #000 } /* Name.Class */
+.codehilite .no { color: #000 } /* Name.Constant */
+.codehilite .nd { color: #5C35CC; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #CE5C00 } /* Name.Entity */
+.codehilite .ne { color: #C00; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #000 } /* Name.Function */
+.codehilite .nl { color: #F57900 } /* Name.Label */
+.codehilite .nn { color: #000 } /* Name.Namespace */
+.codehilite .nx { color: #000 } /* Name.Other */
+.codehilite .py { color: #000 } /* Name.Property */
+.codehilite .nt { color: #204A87; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #000 } /* Name.Variable */
+.codehilite .ow { color: #204A87; font-weight: bold } /* Operator.Word */
+.codehilite .pm { color: #000; font-weight: bold } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F8 } /* Text.Whitespace */
+.codehilite .mb { color: #0000CF; font-weight: bold } /* Literal.Number.Bin */
+.codehilite .mf { color: #0000CF; font-weight: bold } /* Literal.Number.Float */
+.codehilite .mh { color: #0000CF; font-weight: bold } /* Literal.Number.Hex */
+.codehilite .mi { color: #0000CF; font-weight: bold } /* Literal.Number.Integer */
+.codehilite .mo { color: #0000CF; font-weight: bold } /* Literal.Number.Oct */
+.codehilite .sa { color: #4E9A06 } /* Literal.String.Affix */
+.codehilite .sb { color: #4E9A06 } /* Literal.String.Backtick */
+.codehilite .sc { color: #4E9A06 } /* Literal.String.Char */
+.codehilite .dl { color: #4E9A06 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #8F5902; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #4E9A06 } /* Literal.String.Double */
+.codehilite .se { color: #4E9A06 } /* Literal.String.Escape */
+.codehilite .sh { color: #4E9A06 } /* Literal.String.Heredoc */
+.codehilite .si { color: #4E9A06 } /* Literal.String.Interpol */
+.codehilite .sx { color: #4E9A06 } /* Literal.String.Other */
+.codehilite .sr { color: #4E9A06 } /* Literal.String.Regex */
+.codehilite .s1 { color: #4E9A06 } /* Literal.String.Single */
+.codehilite .ss { color: #4E9A06 } /* Literal.String.Symbol */
+.codehilite .bp { color: #3465A4 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #000 } /* Name.Function.Magic */
+.codehilite .vc { color: #000 } /* Name.Variable.Class */
+.codehilite .vg { color: #000 } /* Name.Variable.Global */
+.codehilite .vi { color: #000 } /* Name.Variable.Instance */
+.codehilite .vm { color: #000 } /* Name.Variable.Magic */
+.codehilite .il { color: #0000CF; font-weight: bold } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+<header class="cover">
+  <p class="kicker">Ground Control · Field Reference</p>
+  <h1>Ground Control · Reference</h1>
+  <p class="subtitle">Cheat sheet, glossary, and error catalogue.</p>
+  <p class="meta">dbt Core · DuckDB · printable A4 edition</p>
+</header>
+<nav class="toc no-print">
+  <h2>Contents</h2>
+  <ol>
+  
+    <li class="toc-l2"><a href="#commands-you-ll-actually-type">⌨️ Commands you'll actually type</a></li>
+  
+    <li class="toc-l2"><a href="#selecting-a-subset">🎯 Selecting a subset</a></li>
+  
+    <li class="toc-l2"><a href="#the-three-inputs">📥 The three inputs</a></li>
+  
+    <li class="toc-l2"><a href="#materializations">🔹 Materializations</a></li>
+  
+    <li class="toc-l2"><a href="#tests-at-a-glance">🧪 Tests at a glance</a></li>
+  
+    <li class="toc-l2"><a href="#jinja-you-ll-use">🧬 Jinja you'll use</a></li>
+  
+    <li class="toc-l2"><a href="#minimum-project-layout">🗂️ Minimum project layout</a></li>
+  
+    <li class="toc-l2"><a href="#the-golden-rules">🏆 The golden rules</a></li>
+  
+    <li class="toc-l2"><a href="#compilation-error-depended-on-a-node-named-which-was-not-found">🔹 Compilation Error — depended on a node named … which was not found</a></li>
+  
+    <li class="toc-l2"><a href="#catalog-error-table-does-not-exist">🔹 Catalog Error — Table … does not exist</a></li>
+  
+    <li class="toc-l2"><a href="#binder-error-column-not-found">🔹 Binder Error — column … not found</a></li>
+  
+    <li class="toc-l2"><a href="#test-failure-unique-not-null">🔹 Test failure — unique / not_null</a></li>
+  
+    <li class="toc-l2"><a href="#test-failure-relationships">🔹 Test failure — relationships</a></li>
+  
+    <li class="toc-l2"><a href="#io-error-could-not-set-lock-on-file-duckdb">🔹 IO Error: Could not set lock on file … .duckdb</a></li>
+  
+    <li class="toc-l2"><a href="#no-nodes-found-selector-matched-nothing">🔹 No nodes found / selector matched nothing</a></li>
+  
+    <li class="toc-l2"><a href="#jinja-errors-ref-is-undefined-undefinederror">🔹 Jinja errors — 'ref' is undefined / UndefinedError</a></li>
+  
+    <li class="toc-l2"><a href="#circular-dependency">🔹 Circular dependency</a></li>
+  
+    <li class="toc-l2"><a href="#dbt-command-not-found-dbt-can-t-find-a-project">🔹 dbt: command not found / dbt can't find a project</a></li>
+  
+    <li class="toc-l2"><a href="#stale-partial-parse-surprises">🔹 Stale / partial parse surprises</a></li>
+  
+  </ol>
+</nav>
+
+<section class="chapter">
+<p class="chapter-kicker">FIELD REFERENCE</p><h1 id="cheat-sheet">📋 Cheat sheet</h1>
+<p>The one-page survival guide for the Ground Control console. Pin it next to you.</p>
+<h2 id="commands-you-ll-actually-type">⌨️ Commands you'll actually type</h2>
+<table>
+<thead>
+<tr>
+  <th>Command</th>
+  <th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>dbt seed</code></td>
+  <td>Load <code>seeds/*.csv</code> into the warehouse as tables</td>
+</tr>
+<tr>
+  <td><code>dbt run</code></td>
+  <td>Build every model</td>
+</tr>
+<tr>
+  <td><code>dbt test</code></td>
+  <td>Run every test</td>
+</tr>
+<tr>
+  <td><code>dbt build</code></td>
+  <td>seed + run + test, <strong>in dependency order</strong></td>
+</tr>
+<tr>
+  <td><code>dbt compile</code></td>
+  <td>Render Jinja → SQL without running it</td>
+</tr>
+<tr>
+  <td><code>dbt ls</code></td>
+  <td>List nodes (models, seeds, sources, tests)</td>
+</tr>
+<tr>
+  <td><code>dbt docs generate</code></td>
+  <td>Build the docs site + catalog</td>
+</tr>
+<tr>
+  <td><code>dbt docs serve</code></td>
+  <td>Open the interactive lineage site</td>
+</tr>
+<tr>
+  <td><code>dbt clean</code></td>
+  <td>Delete <code>target/</code> and <code>dbt_packages/</code></td>
+</tr>
+<tr>
+  <td><code>dbt debug</code></td>
+  <td>Check config + connection</td>
+</tr>
+</tbody>
+</table>
+<p>All of these run from <code>mission-dbt/dbt_project</code>, using the shared environment:
+<code>../../.venv/bin/dbt &lt;command&gt;</code>.</p>
+<h2 id="selecting-a-subset">🎯 Selecting a subset</h2>
+<table>
+<thead>
+<tr>
+  <th>Syntax</th>
+  <th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>--select my_model</code></td>
+  <td>just this model</td>
+</tr>
+<tr>
+  <td><code>--select +my_model</code></td>
+  <td>this model <strong>and everything upstream</strong> (ancestors)</td>
+</tr>
+<tr>
+  <td><code>--select my_model+</code></td>
+  <td>this model and everything downstream (descendants)</td>
+</tr>
+<tr>
+  <td><code>--select tag:nightly</code></td>
+  <td>everything with that tag</td>
+</tr>
+<tr>
+  <td><code>--exclude stg_*</code></td>
+  <td>everything except matches</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-three-inputs">📥 The three inputs</h2>
+<table>
+<thead>
+<tr>
+  <th>Input</th>
+  <th>Declared as</th>
+  <th>Referenced with</th>
+  <th>Loaded by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Raw table</td>
+  <td><code>source()</code> in <code>sources.yml</code></td>
+  <td><code>{{ source('downlink', 'telemetry_raw') }}</code></td>
+  <td>your ingestion script</td>
+</tr>
+<tr>
+  <td>Seed</td>
+  <td>a CSV in <code>seeds/</code></td>
+  <td><code>{{ ref('subsystem_aliases') }}</code></td>
+  <td><code>dbt seed</code></td>
+</tr>
+<tr>
+  <td>Model</td>
+  <td>a <code>.sql</code> in <code>models/</code></td>
+  <td><code>{{ ref('silver_events') }}</code></td>
+  <td><code>dbt run</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="materializations">🔹 Materializations</h2>
+<table>
+<thead>
+<tr>
+  <th>Value</th>
+  <th>Stores</th>
+  <th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>view</code></td>
+  <td>the query, not rows</td>
+  <td>data must stay fresh (raw, cleaned)</td>
+</tr>
+<tr>
+  <td><code>table</code></td>
+  <td>the rows</td>
+  <td>data must be fast to read (metrics)</td>
+</tr>
+<tr>
+  <td><code>ephemeral</code></td>
+  <td>nothing — inlines as a CTE</td>
+  <td>intermediate step, never queried alone</td>
+</tr>
+<tr>
+  <td><code>incremental</code></td>
+  <td>rows, appending</td>
+  <td>huge, append-only sources</td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><span class="err">{{</span><span class="w"> </span><span class="n">config</span><span class="p">(</span><span class="n">materialized</span><span class="o">=</span><span class="s1">'table'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+</pre></div>
+<p>Project-wide default:</p>
+<div class="codehilite"><pre><span></span><span class="nt">models</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ground_control</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">+materialized</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">view</span>
+</pre></div>
+<h2 id="tests-at-a-glance">🧪 Tests at a glance</h2>
+<table>
+<thead>
+<tr>
+  <th>Test</th>
+  <th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>not_null</code></td>
+  <td>a value is NULL</td>
+</tr>
+<tr>
+  <td><code>unique</code></td>
+  <td>a value appears twice</td>
+</tr>
+<tr>
+  <td><code>accepted_values</code></td>
+  <td>a value isn't in the allowed list</td>
+</tr>
+<tr>
+  <td><code>relationships</code></td>
+  <td>a value has no match in another model</td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><span class="nt">columns</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">event_id</span>
+<span class="w">    </span><span class="nt">tests</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">unique</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">not_null</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">subsystem_code</span>
+<span class="w">    </span><span class="nt">tests</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">relationships</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ref('bronze_subsystems')</span>
+<span class="w">          </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">subsystem_code</span>
+</pre></div>
+<p>A <strong>singular test</strong> is any <code>.sql</code> file in <code>tests/</code> that returns the bad rows.</p>
+<h2 id="jinja-you-ll-use">🧬 Jinja you'll use</h2>
+<div class="codehilite"><pre><span></span><span class="err">{{</span><span class="w"> </span><span class="k">ref</span><span class="p">(</span><span class="s1">'model_name'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w">                 </span><span class="c1">-- another model or seed</span>
+<span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="s1">'source_name'</span><span class="p">,</span><span class="w"> </span><span class="s1">'table'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w">    </span><span class="c1">-- a declared raw table</span>
+<span class="err">{{</span><span class="w"> </span><span class="n">config</span><span class="p">(</span><span class="n">materialized</span><span class="o">=</span><span class="s1">'table'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w">      </span><span class="c1">-- per-model settings</span>
+<span class="err">{{</span><span class="w"> </span><span class="n">doc</span><span class="p">(</span><span class="s1">'block_name'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w">                 </span><span class="c1">-- a reusable description</span>
+<span class="err">{{</span><span class="w"> </span><span class="n">var</span><span class="p">(</span><span class="s1">'my_variable'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w">                </span><span class="c1">-- a project variable</span>
+</pre></div>
+<h2 id="minimum-project-layout">🗂️ Minimum project layout</h2>
+<div class="codehilite"><pre><span></span>mission-dbt/dbt_project/
+├── dbt_project.yml     project config
+├── profiles.yml        connections (dev / prod)
+├── models/
+│   ├── sources.yml     declared raw tables
+│   ├── bronze/         raw layer
+│   ├── silver/         cleaned layer
+│   ├── gold/           metric layer
+│   └── docs/schema.yml tests + descriptions
+├── seeds/              small CSVs
+├── tests/              singular tests
+└── macros/             Jinja functions
+</pre></div>
+<h2 id="the-golden-rules">🏆 The golden rules</h2>
+<ol>
+<li><strong>Never hard-code a table name</strong> — use <code>ref()</code> or <code>source()</code>.</li>
+<li><strong>One model, one job.</strong></li>
+<li><strong>Test every primary key</strong> (<code>unique</code> + <code>not_null</code>) and every join (<code>relationships</code>).</li>
+<li><strong>Pick materializations deliberately</strong>, not by habit.</li>
+<li><strong>Run <code>dbt build</code>, not <code>dbt run</code>,</strong> before you call it done.</li>
+</ol>
+
+</section>
+
+<section class="chapter">
+<p class="chapter-kicker">FIELD REFERENCE</p><h1 id="error-catalogue">🚑 Error catalogue</h1>
+<p>Every mission has its alarms. Here's how to read the common ones — what it means, and
+what to do. Skim the table first; the details follow.</p>
+<table>
+<thead>
+<tr>
+  <th>Alarm says…</th>
+  <th>Most likely cause</th>
+  <th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>Compilation Error … depended on a node named 'x' which was not found</code></td>
+  <td>a <code>ref()</code>/<code>source()</code> typo or missing model</td>
+  <td>fix the name; check the file exists</td>
+</tr>
+<tr>
+  <td><code>Catalog Error: Table … does not exist</code></td>
+  <td>raw layer not loaded, or model not built yet</td>
+  <td>load raw / run the upstream model</td>
+</tr>
+<tr>
+  <td><code>Binder Error: … column … not found</code></td>
+  <td>wrong column name or wrong layer</td>
+  <td>check the spelling and the source schema</td>
+</tr>
+<tr>
+  <td><code>Database Error: Parser Error</code></td>
+  <td>SQL syntax (often a trailing comma)</td>
+  <td>read the caret <code>^</code> in the message</td>
+</tr>
+<tr>
+  <td><code>IO Error: Could not set lock on file</code></td>
+  <td>DuckDB still open elsewhere</td>
+  <td>close/restart the kernel, retry</td>
+</tr>
+<tr>
+  <td><code>FAIL unique_...</code></td>
+  <td>duplicate keys</td>
+  <td>find the dupes, de-dupe or add a key</td>
+</tr>
+<tr>
+  <td><code>FAIL not_null_...</code></td>
+  <td>NULLs where you promised none</td>
+  <td>clean upstream or relax the test</td>
+</tr>
+<tr>
+  <td><code>FAIL relationships_...</code></td>
+  <td>orphan rows (no match on the other side)</td>
+  <td>inner-join them out or extend the lookup</td>
+</tr>
+<tr>
+  <td><code>FAIL accepted_values_...</code></td>
+  <td>an unexpected value shape</td>
+  <td>normalise it, or widen the allowed list</td>
+</tr>
+<tr>
+  <td><code>No nodes found</code></td>
+  <td><code>--select</code> matched nothing</td>
+  <td>check the selector/spelling</td>
+</tr>
+<tr>
+  <td><code>dbt: command not found</code></td>
+  <td>wrong environment</td>
+  <td>use <code>../../.venv/bin/dbt</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="compilation-error-depended-on-a-node-named-which-was-not-found">🔹 Compilation Error — <code>depended on a node named … which was not found</code></h2>
+<div class="codehilite"><pre><span></span>Compilation Error in model silver_events
+  Model 'model.ground_control.silver_events' (models/silver/silver_events.sql)
+  depends on a node named 'bronze_telemetri' which was not found
+</pre></div>
+<p><strong>Cause.</strong> A <code>ref()</code> or <code>source()</code> points at something that doesn't exist — usually a
+typo, or a model you haven't created yet.</p>
+<p><strong>Fix.</strong> Check the spelling. <code>dbt ls</code> lists every node dbt can see. Remember <code>ref()</code>
+takes the <strong>filename without <code>.sql</code></strong>.</p>
+<h2 id="catalog-error-table-does-not-exist">🔹 Catalog Error — <code>Table … does not exist</code></h2>
+<p><strong>Cause.</strong> Two very different situations:</p>
+<ol>
+<li>A <code>{{ source(...) }}</code> table isn't in the warehouse — the raw layer wasn't loaded.</li>
+<li><code>{{ ref(...) }}</code> compiled to a table that hasn't been built yet.</li>
+</ol>
+<p><strong>Fix.</strong> For raw data: <code>.venv/bin/python mission-dbt/data/load_raw.py</code>. For models:
+<code>dbt run</code> (or run the upstream model first).</p>
+<h2 id="binder-error-column-not-found">🔹 Binder Error — <code>column … not found</code></h2>
+<div class="codehilite"><pre><span></span>Binder Error: Could not find a column named "subsystem" in FROM clause
+</pre></div>
+<p><strong>Cause.</strong> You asked for a column that doesn't exist in that table. Common when you're
+one layer ahead of reality (e.g. using <code>subsystem_code</code> before silver has created it, or
+the raw column is actually <code>subsystem_raw</code>).</p>
+<p><strong>Fix.</strong> Inspect the table: <code>SELECT * FROM bronze_telemetry LIMIT 1;</code> and use the real
+column name.</p>
+<h2 id="test-failure-unique-not-null">🔹 Test failure — <code>unique</code> / <code>not_null</code></h2>
+<div class="codehilite"><pre><span></span>FAIL 3 unique_silver_events_event_id
+</pre></div>
+<p><strong>Cause.</strong> The test ran a query and got rows — the dupes/NULLs themselves. dbt shows a
+sample in <code>target/run/</code>.</p>
+<p><strong>Fix.</strong> Decide the business rule. Duplicate ids from retransmission? De-dupe with
+<code>ROW_NUMBER()</code> (see Chapter 7). NULLs? Either clean upstream or remove the test if NULLs
+are genuinely allowed — but <em>decide</em>, don't ignore.</p>
+<h2 id="test-failure-relationships">🔹 Test failure — <code>relationships</code></h2>
+<p><strong>Cause.</strong> Some value in the child column has no match in the parent (an &quot;orphan&quot;) —
+e.g. an event whose <code>subsystem_code</code> isn't in <code>bronze_subsystems</code>.</p>
+<p><strong>Fix.</strong> Either drop orphans with an INNER JOIN (and accept the row loss), or add the
+missing value to the lookup seed. Count the rows either way.</p>
+<h2 id="io-error-could-not-set-lock-on-file-duckdb">🔹 <code>IO Error: Could not set lock on file … .duckdb</code></h2>
+<p><strong>Cause.</strong> DuckDB allows one writer. Another connection (a notebook, a previous run, a
+<code>dbt docs serve</code>) still holds the file.</p>
+<p><strong>Fix.</strong> Stop the other connection / restart the notebook kernel, then retry. Avoid
+opening the same <code>.duckdb</code> read-write in two places at once.</p>
+<h2 id="no-nodes-found-selector-matched-nothing">🔹 <code>No nodes found</code> / selector matched nothing</h2>
+<p><strong>Cause.</strong> <code>--select</code> had a typo or used the wrong graph direction.</p>
+<p><strong>Fix.</strong> <code>dbt ls --select your_selector</code> to see what matches. Remember <code>+model</code> is
+upstream, <code>model+</code> is downstream.</p>
+<h2 id="jinja-errors-ref-is-undefined-undefinederror">🔹 Jinja errors — <code>'ref' is undefined</code> / <code>UndefinedError</code></h2>
+<p><strong>Cause.</strong> You used <code>{{ ref() }}</code> or <code>{{ source() }}</code> somewhere that isn't compiled by
+dbt (a plain SQL file, or you're running raw SQL in the notebook), or you misspelled the
+Jinja tag.</p>
+<p><strong>Fix.</strong> <code>ref()</code>/<code>source()</code> only work inside dbt models. In an ad-hoc query, use the real
+table name.</p>
+<h2 id="circular-dependency">🔹 Circular dependency</h2>
+<div class="codehilite"><pre><span></span>Found a cycle: model.a -&gt; model.b -&gt; model.a
+</pre></div>
+<p><strong>Cause.</strong> Two models <code>ref()</code> each other. Data can't flow in a circle.</p>
+<p><strong>Fix.</strong> Break the loop: extract the shared logic into a third model both depend on.</p>
+<h2 id="dbt-command-not-found-dbt-can-t-find-a-project">🔹 <code>dbt: command not found</code> / dbt can't find a project</h2>
+<p><strong>Cause.</strong> Wrong environment or wrong directory.</p>
+<p><strong>Fix.</strong> Run from <code>mission-dbt/dbt_project</code> using the shared environment:</p>
+<div class="codehilite"><pre><span></span><span class="nb">cd</span><span class="w"> </span>mission-dbt/dbt_project
+../../.venv/bin/dbt<span class="w"> </span>build
+</pre></div>
+<h2 id="stale-partial-parse-surprises">🔹 Stale / partial parse surprises</h2>
+<p><code>Unable to do partial parsing … Starting full parse</code> is <strong>normal</strong> and harmless — dbt is
+rebuilding its cache. It is not an error. If results ever look impossible, <code>dbt clean</code>
+then rebuild.</p>
+
+</section>
+
+<section class="chapter">
+<p class="chapter-kicker">FIELD REFERENCE</p><h1 id="glossary">🔤 Glossary</h1>
+<p>Plain-English definitions for every mission word. In alphabetical order.</p>
+<p><strong>accepted_values</strong> — A generic test that fails if a column contains a value outside an
+allowed list. Used for things like <code>status_clean</code> ∈ {NOMINAL, WARNING, CRITICAL, UNKNOWN}.</p>
+<p><strong>adapter</strong> — The plugin that connects dbt to a specific database. Ours is <code>dbt-duckdb</code>;
+there are adapters for Snowflake, BigQuery, Postgres, and more.</p>
+<p><strong>compiled SQL</strong> — What your model becomes after dbt renders all the Jinja and <code>ref()</code>s.
+<code>dbt compile</code> writes it to <code>target/compiled/</code> so you can read exactly what will run.</p>
+<p><strong>DAG</strong> — Directed acyclic graph. The dependency map dbt builds from your <code>ref()</code> and
+<code>source()</code> calls. &quot;Acyclic&quot; means no loops: data always flows one way.</p>
+<p><strong>dbt</strong> — Data build tool. A command-line tool that turns SQL <code>SELECT</code>s into a managed,
+tested, documented pipeline. It handles the T in ELT.</p>
+<p><strong>dbt_project.yml</strong> — The project's main config file: its name, folder paths, and
+default settings like the materialization for each folder.</p>
+<p><strong>docs block</strong> — A reusable chunk of Markdown (written with <code>{% docs %}</code>) that can be
+referenced from many columns' descriptions with <code>{{ doc('...') }}</code>.</p>
+<p><strong>downlink</strong> — The stream of data sent from the spacecraft to ground. In our project,
+the <code>downlink</code> <em>source</em> points at the raw telemetry tables.</p>
+<p><strong>ELT</strong> — Extract, Load, Transform. Modern data pattern: load raw data first, then
+transform it <em>inside</em> the warehouse. dbt does the T.</p>
+<p><strong>ephemeral</strong> — A materialization that stores nothing. The model is inlined as a CTE
+into the models that <code>ref()</code> it. Good for intermediate steps.</p>
+<p><strong>exposure</strong> — A declaration of something <em>downstream</em> of dbt that uses your data (a
+dashboard, a notebook, another team's model). Extends lineage past your project.</p>
+<p><strong>generic test</strong> — A built-in, reusable test (<code>unique</code>, <code>not_null</code>, <code>accepted_values</code>,
+<code>relationships</code>) declared in YAML.</p>
+<p><strong>incremental model</strong> — A materialization that appends only new rows since the last run
+instead of rebuilding. For large, append-only data.</p>
+<p><strong>Jinja</strong> — The templating language inside dbt. It gives you <code>{{ ref() }}</code>, <code>{{ config() }}</code>,
+loops, conditionals, and macros. Jinja is rendered <em>before</em> the SQL runs.</p>
+<p><strong>lineage</strong> — The graph of how data flows through your project, from sources to gold.</p>
+<p><strong>macro</strong> — A reusable Jinja function that expands into SQL. Like a custom SQL helper.</p>
+<p><strong>manifest</strong> — <code>target/manifest.json</code>: a machine-readable description of everything in
+your project (nodes + dependencies). <code>dbt docs</code> and lineage are built from it.</p>
+<p><strong>materialization</strong> — How dbt persists a model: <code>view</code>, <code>table</code>, <code>ephemeral</code>, or
+<code>incremental</code>.</p>
+<p><strong>model</strong> — A <code>.sql</code> file in <code>models/</code>. Its filename becomes the table or view name.
+The basic unit of dbt.</p>
+<p><strong>not_null</strong> — A generic test that fails if a column contains NULLs.</p>
+<p><strong>profile / target</strong> — <code>profiles.yml</code> holds connection settings. A <em>target</em> is one named
+output (<code>dev</code>, <code>prod</code>). You pick one with <code>--target</code>.</p>
+<p><strong>ref()</strong> — <code>{{ ref('model_name') }}</code>. References another model or seed, resolves the
+real table name, and records the dependency. The heart of dbt.</p>
+<p><strong>relationships</strong> — A generic test that fails if a value has no match in another model's
+column (a foreign-key check).</p>
+<p><strong>seed</strong> — A small CSV in <code>seeds/</code> that dbt loads into the warehouse with <code>dbt seed</code>.
+Good for small reference data that belongs in version control.</p>
+<p><strong>singular test</strong> — A custom <code>.sql</code> file in <code>tests/</code> that returns rows when something is
+wrong.</p>
+<p><strong>snapshot</strong> — A mechanism that records how a table's rows change over time (slowly
+changing dimensions), giving you history the source doesn't keep.</p>
+<p><strong>source()</strong> — <code>{{ source('downlink', 'telemetry_raw') }}</code>. References a raw table that
+dbt did not create, declared in a <code>sources.yml</code> file.</p>
+<p><strong>staging / bronze / silver / gold</strong> — Layered naming for pipelines. <em>Bronze</em> = raw
+faithful copy; <em>silver</em> = cleaned and joined; <em>gold</em> = metrics ready for decisions.</p>
+<p><strong>surrogate key</strong> — An artificial unique key for a row (often a hash of natural keys),
+created when the source has no single unique column.</p>
+<p><strong>target/</strong> — dbt's build output folder: compiled SQL, the manifest, and the docs site.
+Safe to delete; regenerate with <code>dbt build</code> or <code>dbt docs generate</code>.</p>
+<p><strong>test</strong> — A query that returns rows when something is wrong. No rows = pass. Two kinds:
+generic (in YAML) and singular (a <code>.sql</code> file).</p>
+<p><strong>unique</strong> — A generic test that fails if a column has duplicate values.</p>
+<p><strong>var</strong> — A project variable, referenced with <code>{{ var('name') }}</code>, settable from the
+command line or <code>dbt_project.yml</code>.</p>
+<p><strong>view</strong> — A materialization that stores the query, not the rows. Always fresh, cheap to
+build, recomputed on every read.</p>
+<p><strong>warehouse</strong> — The database where your data lives. Ours is DuckDB, a single-file SQL
+database; the same code runs on cloud warehouses unchanged.</p>
+
+</section>
+
+</body>
+</html>

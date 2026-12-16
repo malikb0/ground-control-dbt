@@ -1,0 +1,9 @@
+subsystem_code,subsystem_name,criticality
+ENG,Propulsion,CRITICAL
+NAV,Navigation,HIGH
+COMMS,Communications,HIGH
+PWR,Power,CRITICAL
+LIFE,Life Support,CRITICAL
+SCI,Science Payload,LOW
+THERM,Thermal,MED
+GNC,Guidance,HIGH

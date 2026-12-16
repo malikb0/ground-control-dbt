@@ -1,0 +1,37 @@
+# Python / environment
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# dbt build artifacts
+**/target/
+**/dbt_packages/
+**/logs/
+**/.user.yml
+
+# Ground Control (mission-dbt): generated warehouses, flight log
+# NOTE: mission-dbt/book/build/ is intentionally COMMITTED (decision #7 — the
+# built book is the published artifact); only the transient .mmdc-cache/ below
+# stays ignored. Do not re-ignore the build directory.
+mission-dbt/data/*.duckdb
+mission-dbt/.flight_log.json
+# scratch models the labs create while you work
+mission-dbt/dbt_project/models/scratch/
+
+# nbtool editor backups
+**/.nbtool/
+
+# Windows "Zone.Identifier" metadata sidecars
+*:Zone.Identifier
+
+# Mermaid render cache (transient build artifact)
+.mmdc-cache/
+
+# Catch-all for any DuckDB warehouse (belt-and-braces over the path rule above)
+*.duckdb
+
+# Local-only session tracker — decision #8: excluded from the public push.
+# (Untracked 2026-12-16 via `git rm --cached` as part of the fresh initial
+# commit; the local file stays.)
+WORKLOG.md

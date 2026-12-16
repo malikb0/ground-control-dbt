@@ -1,0 +1,151 @@
+/* Ground Control — printable handbook stylesheet.
+   Self-contained, space-themed, prints clean on A4 with no scrollbars. */
+
+:root {
+  --ink: #171a2b;
+  --muted: #5b6478;
+  --line: #d7dce8;
+  --paper: #fbfcff;
+  --accent: #3b4cca;         /* signal indigo */
+  --accent-soft: #e9ecfb;
+  --cyan: #0e7490;
+  --cyan-soft: #e0f5f9;
+  --green: #1f7a4d;
+  --green-soft: #e4f4ec;
+  --red: #b42318;
+  --red-soft: #fdecea;
+  --amber: #a16207;
+  --amber-soft: #fdf3d7;
+  --bronze: #b07d3a;
+  --silver: #64748b;
+  --gold: #b59a1e;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  --sans: ui-sans-serif, "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+  --serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0 auto;
+  max-width: 52rem;
+  padding: 3rem 1.25rem 6rem;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--serif);
+  line-height: 1.65;
+}
+
+/* ---------- Cover ---------- */
+.cover { margin-bottom: 3.5rem; padding-bottom: 2rem; border-bottom: 3px double var(--line); }
+.cover .kicker { font-family: var(--mono); font-size: .78rem; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 .7rem; }
+.cover h1 { font-size: 2.7rem; line-height: 1.08; margin: 0 0 .5rem; letter-spacing: -.01em; }
+.cover .subtitle { font-size: 1.15rem; color: var(--muted); margin: 0; max-width: 40rem; }
+.cover .meta { margin-top: 1.2rem; font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4 { line-height: 1.25; }
+.chapter-kicker { font-family: var(--mono); font-size: .72rem; letter-spacing: .28em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 .35rem; }
+h1 { font-size: 2.15rem; margin: 2.2rem 0 1.4rem; letter-spacing: -.015em; }
+.chapter > h1:first-child { margin-top: .1rem; padding-bottom: .6rem;
+  border-bottom: 3px solid var(--accent-soft); }
+h2 { font-size: 1.5rem; margin: 2.6rem 0 1rem; padding-left: .85rem;
+     border-bottom: 0; position: relative; }
+h2::before { content: ""; position: absolute; left: 0; top: .12em; bottom: .12em;
+  width: .3rem; border-radius: 3px; background: var(--accent); }
+.toc h2::before { content: none; }
+h3 { font-size: 1.2rem; margin: 2rem 0 .7rem; color: var(--accent);
+     border-left: 3px solid var(--accent-soft); padding-left: .6rem; }
+h4 { font-size: 1.04rem; margin: 1.4rem 0 .5rem; }
+p { margin: .75rem 0; }
+a { color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+ul, ol { padding-left: 1.5rem; }
+li { margin: .3rem 0; }
+li::marker { color: var(--accent); }
+blockquote { margin: 1rem 0; padding: .5rem 1rem; color: var(--muted);
+  border-left: 4px solid var(--line); background: #f6f8ff; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: .95rem; }
+thead th { background: var(--accent-soft); text-align: left; }
+th, td { border: 1px solid var(--line); padding: .5rem .7rem; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f7f9ff; }
+code { font-family: var(--mono); font-size: .88em; background: #eef1f8;
+       padding: .1em .35em; border-radius: 4px; }
+
+/* ---------- Code: LIGHT theme (ink-friendly), wraps, never scrolls ---------- */
+.codehilite, pre {
+  margin: 1.1rem 0; padding: .85rem 1.1rem; border-radius: 10px;
+  background: #f6f8fa; color: #1f2328; border: 1px solid #d8dee4;
+  font-size: .84rem; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+  overflow: visible;
+}
+pre, pre code { white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; color: inherit; }
+.codehilite pre { margin: 0; padding: 0; border: 0; background: none; }
+/* token colours are supplied by Pygments (light style) and inlined by the builder */
+
+/* ---------- Callouts ---------- */
+.callout { margin: 1.3rem 0; padding: .85rem 1.1rem; border-radius: 10px;
+  border: 1px solid var(--line); border-left-width: 6px; background: #f8faff; }
+.callout-title { margin: 0 0 .4rem; font-weight: 700; font-size: .95rem;
+  font-family: var(--sans); letter-spacing: .02em; }
+.callout > :last-child { margin-bottom: 0; }
+.callout-concept   { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout-gotcha    { border-left-color: var(--red);    background: var(--red-soft); }
+.callout-try       { border-left-color: var(--cyan);   background: var(--cyan-soft); }
+.callout-quiz      { border-left-color: var(--amber);  background: var(--amber-soft); }
+.callout-checkpoint{ border-left-color: var(--green);  background: var(--green-soft); }
+.callout-story     { border-left-color: var(--accent); background: #eef1ff; }
+.callout-note      { border-left-color: var(--silver); background: #f4f6f9; }
+
+/* ---------- Stage cards (raw / clean / gold) ---------- */
+.stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.2rem 0; }
+.stage { border-radius: 10px; padding: .8rem 1rem; border: 1px solid var(--line); }
+.stage h4 { margin: 0 0 .3rem; font-family: var(--sans); }
+.stage p { margin: 0; font-size: .9rem; color: var(--muted); }
+.stage-raw   { background: #fbf3e8; border-color: var(--bronze); }
+.stage-clean { background: #f1f5f9; border-color: var(--silver); }
+.stage-gold  { background: #fbf7dd; border-color: var(--gold); }
+
+/* Generic card grid (authored with ::: cards) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: .8rem; margin: 1.2rem 0; }
+.card { border-radius: 10px; padding: .8rem 1rem; border: 1px solid var(--line);
+  background: #f8faff; }
+.card h4 { margin: 0 0 .3rem; font-family: var(--sans); font-size: 1rem; }
+.card p { margin: 0; font-size: .9rem; color: var(--muted); }
+
+/* ---------- Diagrams ---------- */
+figure.diagram { margin: 1.4rem 0; text-align: center; }
+figure.diagram svg { max-width: 100%; height: auto; }
+
+/* ---------- TOC ---------- */
+.toc { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.5rem;
+  background: #f6f8ff; }
+.toc h2 { margin-top: 0; border: 0; font-size: 1.15rem; padding-left: 0; }
+.toc ol { margin: 0; padding-left: 1.3rem; }
+.toc li { margin: .3rem 0; }
+.toc a { border: 0; display: flex; align-items: baseline; gap: .4rem; }
+.toc a::after { content: ""; flex: 1; border-bottom: 1px dotted var(--line);
+  transform: translateY(-.2em); }
+.toc .toc-l3 { font-size: .9rem; color: var(--muted); margin-left: 1.1rem; }
+
+/* ---------- Print ---------- */
+@media print {
+  html { font-size: 11.5pt; }
+  body { max-width: none; padding: 0; background: #fff; }
+  @page { size: A4; margin: 16mm 15mm; }
+  .chapter { break-before: page; }
+  h2, h3 { break-after: avoid; }
+  .callout, table, pre, .codehilite, figure.diagram, .stages, .stage { break-inside: avoid; }
+  a { color: inherit; border: 0; }
+  .no-print { display: none !important; }
+  thead { display: table-header-group; }
+  .codehilite, pre { overflow: visible !important; }
+}

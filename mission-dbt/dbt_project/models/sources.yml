@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: downlink
+    description: >
+      Raw telemetry as received from the spacecraft, before anyone has touched it.
+      Declared here so every downstream model can trace back to the antenna.
+    schema: main
+    tables:
+      - name: telemetry_raw
+        description: One row per telemetry event, exactly as transmitted (aliases, mixed units, gaps and all).
+      - name: subsystem_reference
+        description: Canonical list of spacecraft subsystems, with criticality.

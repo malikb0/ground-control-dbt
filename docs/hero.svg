@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1800" height="640" viewBox="0 0 1800 640" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">
+  <defs>
+    <radialGradient id="spaceGrad" cx="50%" cy="46%" r="75%">
+      <stop offset="0%" stop-color="#152540"/>
+      <stop offset="55%" stop-color="#0C1526"/>
+      <stop offset="100%" stop-color="#060A13"/>
+    </radialGradient>
+    <radialGradient id="nebulaTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hullGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCE4EE"/><stop offset="50%" stop-color="#97A3B2"/><stop offset="100%" stop-color="#5C6878"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#24466E"/><stop offset="100%" stop-color="#152A45"/>
+    </linearGradient>
+    <linearGradient id="bronzeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFC08A"/><stop offset="45%" stop-color="#C08145"/><stop offset="100%" stop-color="#7C5226"/>
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDF1F6"/><stop offset="45%" stop-color="#AEB9C5"/><stop offset="100%" stop-color="#68757F"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDA8"/><stop offset="45%" stop-color="#E3B34C"/><stop offset="100%" stop-color="#96701E"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12233C"/><stop offset="100%" stop-color="#0A1424"/>
+    </linearGradient>
+    <radialGradient id="goGrad" cx="42%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#22C55E"/><stop offset="100%" stop-color="#15803D"/>
+    </radialGradient>
+    <linearGradient id="messyGrad" gradientUnits="userSpaceOnUse" x1="284" y1="0" x2="582" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#F87171"/>
+    </linearGradient>
+    <linearGradient id="signalGrad" gradientUnits="userSpaceOnUse" x1="698" y1="0" x2="1082" y2="0">
+      <stop offset="0%" stop-color="#E0A43C"/><stop offset="50%" stop-color="#5FB8C9"/><stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%" inkscape:auto-region="false">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="goGlow" x="-80%" y="-80%" width="260%" height="260%" inkscape:auto-region="false">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="lineGlow" x="-40%" y="-400%" width="180%" height="900%" inkscape:auto-region="false">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g id="background">
+    <rect id="bg-base" x="0" y="0" width="1800" height="640" fill="url(#spaceGrad)"/>
+    <ellipse id="nebula-teal" cx="560" cy="330" rx="420" ry="240" fill="url(#nebulaTeal)"/>
+    <ellipse id="nebula-gold" cx="1160" cy="350" rx="360" ry="220" fill="url(#nebulaGold)"/>
+  </g>
+
+  <g id="stars" fill="#DDE7F5">
+    <circle cx="120" cy="90" r="1.4" opacity="0.5"/><circle cx="260" cy="150" r="1.0" opacity="0.35"/>
+    <circle cx="420" cy="70" r="1.8" opacity="0.75"/><circle cx="560" cy="180" r="1.0" opacity="0.3"/>
+    <circle cx="700" cy="110" r="1.3" opacity="0.5"/><circle cx="840" cy="60" r="1.0" opacity="0.4"/>
+    <circle cx="980" cy="160" r="1.6" opacity="0.6"/><circle cx="1120" cy="90" r="1.0" opacity="0.35"/>
+    <circle cx="1260" cy="140" r="1.2" opacity="0.45"/><circle cx="1400" cy="70" r="1.7" opacity="0.7"/>
+    <circle cx="1540" cy="170" r="1.0" opacity="0.3"/><circle cx="1660" cy="100" r="1.4" opacity="0.5"/>
+    <circle cx="1740" cy="200" r="1.0" opacity="0.35"/><circle cx="200" cy="230" r="0.9" opacity="0.3"/>
+    <circle cx="1600" cy="250" r="0.9" opacity="0.3"/><circle cx="150" cy="560" r="1.2" opacity="0.4"/>
+    <circle cx="320" cy="600" r="0.9" opacity="0.3"/><circle cx="500" cy="552" r="1.5" opacity="0.55"/>
+    <circle cx="680" cy="612" r="1.0" opacity="0.35"/><circle cx="860" cy="572" r="1.1" opacity="0.4"/>
+    <circle cx="1040" cy="606" r="0.9" opacity="0.3"/><circle cx="1220" cy="560" r="1.4" opacity="0.5"/>
+    <circle cx="1400" cy="600" r="1.0" opacity="0.35"/><circle cx="1560" cy="552" r="1.2" opacity="0.45"/>
+    <circle cx="1700" cy="592" r="0.9" opacity="0.3"/><circle cx="80" cy="420" r="1.0" opacity="0.3"/>
+    <circle cx="1760" cy="440" r="1.1" opacity="0.35"/>
+  </g>
+
+  <g id="wordmark">
+    <text x="72" y="92" font-size="27" font-weight="700" letter-spacing="7" fill="#E8EEF7" opacity="0.92">GROUND CONTROL</text>
+    <text x="74" y="120" font-size="12.5" letter-spacing="3.5" fill="#7E8899">MISSION PIPELINE · ARGO-7 TELEMETRY</text>
+    <rect x="74" y="134" width="120" height="2" rx="1" fill="#38BDF8" opacity="0.7"/>
+  </g>
+
+  <g id="band" transform="translate(0,-50)">
+  <g id="spacecraft" transform="translate(-51,-120) scale(1.3)">
+    <rect id="sc-strut-top" x="167" y="358" width="6" height="18" fill="#5C6878"/>
+    <rect id="sc-strut-bot" x="167" y="424" width="6" height="18" fill="#5C6878"/>
+    <rect id="sc-wing-top" x="152" y="304" width="36" height="56" rx="3" fill="url(#panelGrad)" stroke="#3A5F8A" stroke-width="1.2"/>
+    <line x1="152" y1="322" x2="188" y2="322" stroke="#3A5F8A" stroke-width="0.8" opacity="0.7"/>
+    <line x1="152" y1="340" x2="188" y2="340" stroke="#3A5F8A" stroke-width="0.8" opacity="0.7"/>
+    <rect id="sc-wing-bot" x="152" y="440" width="36" height="56" rx="3" fill="url(#panelGrad)" stroke="#3A5F8A" stroke-width="1.2"/>
+    <line x1="152" y1="458" x2="188" y2="458" stroke="#3A5F8A" stroke-width="0.8" opacity="0.7"/>
+    <line x1="152" y1="476" x2="188" y2="476" stroke="#3A5F8A" stroke-width="0.8" opacity="0.7"/>
+    <rect id="sc-body" x="146" y="374" width="48" height="52" rx="9" fill="url(#hullGrad)" stroke="#39424F" stroke-width="1.5"/>
+    <circle id="sc-sensor" cx="170" cy="392" r="6" fill="#22D3EE" opacity="0.85"/>
+    <rect id="sc-arm" x="194" y="398" width="16" height="4" rx="2" fill="#97A3B2"/>
+    <path id="sc-dish" d="M 216 384 Q 202 400 216 416" fill="none" stroke="#C4CEDA" stroke-width="4" stroke-linecap="round"/>
+    <circle id="sc-feed" cx="222" cy="400" r="2.6" fill="#C4CEDA"/>
+    <text id="sc-label" x="170" y="536" font-size="13" letter-spacing="3" fill="#8A94A6" text-anchor="middle">ARGO-7</text>
+  </g>
+
+  <g id="radio-waves" fill="none" stroke="#38BDF8" stroke-linecap="round">
+    <path d="M 244 384 Q 254 400 244 416" stroke-width="3" opacity="0.8"/>
+    <path d="M 256 376 Q 270 400 256 424" stroke-width="3" opacity="0.55"/>
+    <path d="M 268 368 Q 286 400 268 432" stroke-width="3" opacity="0.32"/>
+  </g>
+
+  <g id="downlink">
+    <path id="signal-messy" d="M 284 400 L 298 388 L 312 410 L 326 382 L 340 414 L 354 392 L 368 418 L 382 386 L 396 410 L 410 382 L 424 414 L 438 394 L 452 420 L 466 388 L 480 408 L 494 384 L 508 412 L 522 396 L 536 416 L 550 392 L 564 406 L 582 400" fill="none" stroke="url(#messyGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="noise-marks">
+      <circle cx="292" cy="366" r="2.6" fill="#FBBF24"/><circle cx="352" cy="434" r="2.2" fill="#F87171"/>
+      <circle cx="412" cy="360" r="3" fill="#FBBF24"/><circle cx="472" cy="438" r="2.4" fill="#F87171"/>
+      <circle cx="532" cy="364" r="2" fill="#FBBF24"/><circle cx="322" cy="442" r="1.8" fill="#38BDF8"/>
+      <circle cx="442" cy="356" r="1.8" fill="#38BDF8"/><circle cx="564" cy="432" r="2.4" fill="#F87171"/>
+      <path d="M 376 356 L 386 356 M 381 351 L 381 361" stroke="#F87171" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 498 440 L 508 440 M 503 435 L 503 445" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 286 428 L 294 428 M 290 424 L 290 432" stroke="#F87171" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <g id="gates">
+    <g id="gate-bronze">
+      <rect x="582" y="305" width="116" height="190" rx="16" fill="url(#bronzeGrad)" stroke="#6B4420" stroke-width="2"/>
+      <rect x="582" y="394" width="116" height="12" fill="#000000" opacity="0.18"/>
+      <rect x="592" y="312" width="96" height="7" rx="3.5" fill="#FFFFFF" opacity="0.3"/>
+      <circle cx="640" cy="342" r="13" fill="#0B1120" opacity="0.35" stroke="#EFC08A" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="640" y="347" font-size="12" font-weight="700" fill="#F5DDB8" text-anchor="middle">01</text>
+      <circle cx="640" cy="400" r="30" fill="#0B1120" opacity="0.22"/>
+      <circle cx="640" cy="400" r="30" fill="none" stroke="#EFC08A" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="640" cy="400" r="22" fill="none" stroke="#EFC08A" stroke-opacity="0.55" stroke-width="5" stroke-dasharray="3.5 5.5"/>
+      <circle cx="640" cy="400" r="7" fill="#EFC08A" opacity="0.4"/>
+      <rect x="598" y="446" width="84" height="20" rx="10" fill="#0B1120" opacity="0.45" stroke="#EFC08A" stroke-opacity="0.35"/>
+      <text x="640" y="460" font-size="9.5" letter-spacing="1.5" fill="#F5DDB8" text-anchor="middle">INGEST</text>
+    </g>
+    <g id="gate-silver"
+>
+      <rect x="832" y="305" width="116" height="190" rx="16" fill="url(#silverGrad)" stroke="#55606B" stroke-width="2"/>
+      <rect x="832" y="394" width="116" height="12" fill="#000000" opacity="0.18"/>
+      <rect x="842" y="312" width="96" height="7" rx="3.5" fill="#FFFFFF" opacity="0.35"/>
+      <circle cx="890" cy="342" r="13" fill="#0B1120" opacity="0.3" stroke="#EDF1F6" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="890" y="347" font-size="12" font-weight="700" fill="#EEF2F6" text-anchor="middle">02</text>
+      <circle cx="890" cy="400" r="30" fill="#0B1120" opacity="0.22"/>
+      <circle cx="890" cy="400" r="30" fill="none" stroke="#EDF1F6" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="890" cy="400" r="22" fill="none" stroke="#EDF1F6" stroke-opacity="0.55" stroke-width="5" stroke-dasharray="3.5 5.5"/>
+      <circle cx="890" cy="400" r="7" fill="#EDF1F6" opacity="0.4"/>
+      <rect x="848" y="446" width="84" height="20" rx="10" fill="#0B1120" opacity="0.45" stroke="#EDF1F6" stroke-opacity="0.35"/>
+      <text x="890" y="460" font-size="9.5" letter-spacing="1.5" fill="#EEF2F6" text-anchor="middle">DEDUPE</text>
+    </g>
+    <g id="gate-gold">
+      <rect x="1082" y="305" width="116" height="190" rx="16" fill="url(#goldGrad)" stroke="#6E5218" stroke-width="2"/>
+      <rect x="1082" y="394" width="116" height="12" fill="#000000" opacity="0.18"/>
+      <rect x="1092" y="312" width="96" height="7" rx="3.5" fill="#FFFFFF" opacity="0.35"/>
+      <circle cx="1140" cy="342" r="13" fill="#0B1120" opacity="0.3" stroke="#FFEDA8" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="1140" y="347" font-size="12" font-weight="700" fill="#FFF0C4" text-anchor="middle">03</text>
+      <circle cx="1140" cy="400" r="30" fill="#0B1120" opacity="0.22"/>
+      <circle cx="1140" cy="400" r="30" fill="none" stroke="#FFEDA8" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="1140" cy="400" r="22" fill="none" stroke="#FFEDA8" stroke-opacity="0.55" stroke-width="5" stroke-dasharray="3.5 5.5"/>
+      <circle cx="1140" cy="400" r="7" fill="#FFEDA8" opacity="0.4"/>
+      <rect x="1092" y="446" width="96" height="20" rx="10" fill="#0B1120" opacity="0.45" stroke="#FFEDA8" stroke-opacity="0.35"/>
+      <text x="1140" y="460" font-size="9.5" letter-spacing="1.5" fill="#FFF0C4" text-anchor="middle">ANOMALY FLAG</text>
+    </g>
+  </g>
+
+  <g id="signal-stages" fill="none" stroke-linecap="round" filter="url(#lineGlow)">
+    <path id="signal-stage-a" d="M 698 400 C 722 392, 746 408, 770 400 C 792 393, 812 405, 832 400" stroke="url(#signalGrad)" stroke-width="3.5"/>
+    <path id="signal-stage-b" d="M 948 400 C 976 395, 1004 405, 1032 400 C 1052 396, 1066 402, 1082 400" stroke="url(#signalGrad)" stroke-width="4.5"/>
+  </g>
+
+  <g id="signal-clean">
+    <path d="M 1198 400 L 1402 400" fill="none" stroke="#22D3EE" stroke-width="14" opacity="0.4" filter="url(#softGlow)"/>
+    <path d="M 1198 400 L 1402 400" fill="none" stroke="#67E8F9" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g id="console">
+    <rect id="console-panel" x="1382" y="306" width="298" height="240" rx="16" fill="#0D1829" stroke="#2A3B55" stroke-width="1.5"/>
+    <rect id="console-screen" x="1400" y="324" width="262" height="152" rx="10" fill="url(#screenGrad)" stroke="#33475F" stroke-width="2"/>
+    <text x="1416" y="346" font-size="10" letter-spacing="2" fill="#5F7086">GOLD · TELEMETRY</text>
+    <path id="console-wave" d="M 1424 402 C 1450 390, 1476 414, 1502 402 C 1528 392, 1554 410, 1580 402 C 1600 396, 1620 406, 1638 402" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" filter="url(#softGlow)"/>
+    <circle cx="1424" cy="508" r="5" fill="#F87171" opacity="0.4"/>
+    <circle cx="1448" cy="508" r="5" fill="#FBBF24" opacity="0.4"/>
+    <circle cx="1472" cy="508" r="5" fill="#22C55E" opacity="0.9"/>
+    <circle id="go-light" cx="1560" cy="508" r="24" fill="url(#goGrad)" filter="url(#goGlow)"/>
+    <text id="go-text" x="1560" y="514" font-size="17" font-weight="700" letter-spacing="1" fill="#06281A" text-anchor="middle">GO</text>
+    <text id="console-label" x="1531" y="568" font-size="12.5" letter-spacing="3" fill="#7E8899" text-anchor="middle">FLIGHT DIRECTOR</text>
+  </g>
+
+  <g id="gate-labels" text-anchor="middle">
+    <text x="640" y="540" font-size="21" font-weight="700" letter-spacing="4" fill="#E9C08E">BRONZE</text>
+    <text x="640" y="566" font-size="12" letter-spacing="2" fill="#7E8899">RAW CAPTURE</text>
+    <text x="890" y="540" font-size="21" font-weight="700" letter-spacing="4" fill="#D7DEE6">SILVER</text>
+    <text x="890" y="566" font-size="12" letter-spacing="2" fill="#7E8899">SIGNAL CLEANING</text>
+    <text x="1140" y="540" font-size="21" font-weight="700" letter-spacing="4" fill="#F0D286">GOLD</text>
+    <text x="1140" y="566" font-size="12" letter-spacing="2" fill="#7E8899">MISSION METRICS</text>
+  </g>
+  </g>
+</svg>

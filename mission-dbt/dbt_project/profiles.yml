@@ -1,0 +1,9 @@
+ground_control:
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/mission.duckdb
+    prod:
+      type: duckdb
+      path: ../data/prod_mission.duckdb
+  target: dev

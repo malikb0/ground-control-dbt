@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground Control — Learn dbt by running a space mission's data pipeline</title>
+<meta name="description" content="Ground Control: a free, hands-on dbt learning material and project — learn by doing. 13 chapters, 11 labs, a medallion pipeline over synthetic spacecraft telemetry — dbt-core + DuckDB, fully local.">
+<style>
+  :root {
+    --ink: #171a2b;
+    --muted: #5b6478;
+    --line: #d7dce8;
+    --paper: #fbfcff;
+    --card: #ffffff;
+    --accent: #3b4cca;
+    --accent-soft: #e9ecfb;
+    --cyan: #0e7490;
+    --green: #1f7a4d;
+    --green-soft: #e4f4ec;
+    --bronze: #b07d3a;
+    --silver: #64748b;
+    --gold: #b59a1e;
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 56rem;
+    padding: 3rem 1.25rem 4rem;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--sans);
+    line-height: 1.65;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: .78rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 .7rem;
+  }
+  h1 {
+    font-size: 2.7rem;
+    line-height: 1.08;
+    margin: 0 0 .5rem;
+    letter-spacing: -.01em;
+  }
+  .tagline {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin: 0 0 2rem;
+    max-width: 42rem;
+  }
+  .hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: 0 0 2.5rem;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 2.4rem 0 .9rem;
+    padding-left: .85rem;
+    position: relative;
+  }
+  h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .12em;
+    bottom: .12em;
+    width: .3rem;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+  p.lead { max-width: 46rem; }
+  .medallion {
+    font-family: var(--mono);
+    font-size: .85rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  .medallion .b { color: var(--bronze); font-weight: 600; }
+  .medallion .s { color: var(--silver); font-weight: 600; }
+  .medallion .g { color: var(--gold); font-weight: 600; }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0 0;
+  }
+  .card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 10px rgba(59, 76, 202, .12);
+  }
+  .card .t {
+    display: block;
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: .25rem;
+  }
+  .card .d {
+    display: block;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.5;
+  }
+  pre.quickstart {
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: .85rem;
+    line-height: 1.7;
+    margin: 1rem 0 0;
+  }
+  pre.quickstart .c { color: var(--muted); }
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.4rem;
+    border-top: 3px double var(--line);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="kicker">Ground Control · Mission Data Ops</p>
+  <h1>Ground Control</h1>
+  <p class="tagline">Learn dbt by running a space mission's data pipeline.</p>
+</header>
+
+<img class="hero" src="hero.png"
+     alt="The ARGO-7 spacecraft streaming noisy telemetry down to a ground-control console, cleaned through bronze, silver and gold data gates.">
+
+<h2>What you'll build</h2>
+<p class="lead">
+  ARGO-7 is beaming home 18,000 deliberately messy telemetry events — alias-riddled
+  subsystem codes, mixed units, duplicate IDs — and your job is to turn that noise into
+  trusted decisions. Across <strong>13 chapters</strong> and <strong>11 hands-on labs</strong>
+  you'll build a classic <strong>medallion pipeline</strong> with
+  <strong>dbt-core 1.6 and DuckDB</strong>, entirely on your own machine:
+</p>
+<p class="medallion">
+  <span class="b">bronze</span> (raw downlink) →
+  <span class="s">silver</span> (cleaned, deduplicated, anomaly-flagged) →
+  <span class="g">gold</span> (mission-health aggregates)
+</p>
+<p class="lead">
+  No cloud accounts, no warehouse bills, no data leaves your laptop — the whole
+  mission runs <strong>fully local</strong> against a synthetic, fixed-seed dataset.
+  Along the way you'll pick up models, seeds, sources, tests, docs, macros,
+  snapshots and incremental strategies, and you'll earn clearance from Trainee
+  up to Mission Commander.
+</p>
+
+<h2>Start here</h2>
+<div class="links">
+  <a class="card" href="book/handbook.html">
+    <span class="t">📖 Read the book</span>
+    <span class="d">The full printable handbook — 13 chapters from first SQL to deep-space dbt.</span>
+  </a>
+  <a class="card" href="book/reference.html">
+    <span class="t">🧭 Reference</span>
+    <span class="d">Cheat sheet, glossary, and error catalogue for mid-mission lookup.</span>
+  </a>
+  <a class="card" href="https://github.com/malikb0/ground-control-dbt">
+    <span class="t">🐙 Labs &amp; repo</span>
+    <span class="d">Clone the repo and run all 11 Jupyter labs, from orientation to the capstone.</span>
+  </a>
+</div>
+
+<h2>Quick start</h2>
+<pre class="quickstart"><span class="c"># 1 · get the mission files</span>
+git clone https://github.com/malikb0/ground-control-dbt.git &amp;&amp; cd ground-control-dbt
+<span class="c"># 2 · build the environment (Python 3.10 required)</span>
+python3.10 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+<span class="c"># 3 · load the downlink and run the whole pipeline</span>
+.venv/bin/python mission-dbt/data/load_raw.py &amp;&amp; (cd mission-dbt/dbt_project &amp;&amp; ../../.venv/bin/dbt build)</pre>
+
+<footer>
+  © 2026 Malik Awais — content
+  <a href="https://github.com/malikb0/ground-control-dbt/blob/main/LICENSE-CONTENT">CC BY-NC-ND 4.0</a>,
+  code <a href="https://github.com/malikb0/ground-control-dbt/blob/main/LICENSE-CODE">MIT</a>
+  (<a href="https://github.com/malikb0/ground-control-dbt/blob/main/LICENSE">licence summary</a>).
+</footer>
+
+</body>
+</html>
