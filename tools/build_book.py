@@ -58,6 +58,15 @@ TEMPLATE = Template("""<!doctype html>
 </style>
 </head>
 <body>
+<nav class="site-nav no-print" aria-label="Site">
+  <a class="site-nav-brand" href="../index.html">🛰️ Ground Control</a>
+  <span class="site-nav-links">
+    <a href="../index.html">Home</a>
+    <a href="handbook.html" aria-current="page">Handbook</a>
+    <a href="reference.html">Reference</a>
+    <a href="https://github.com/malikb0/ground-control-dbt">GitHub</a>
+  </span>
+</nav>
 <header class="cover">
   <p class="kicker">{{ kicker }}</p>
   <h1>{{ title }}</h1>

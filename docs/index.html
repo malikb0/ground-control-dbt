@@ -139,9 +139,31 @@
     font-size: .9rem;
   }
   footer a { color: var(--accent); }
+
+/* ---------- Site navigation (page-to-page) ---------- */
+.site-nav { display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; padding: .55rem 1.2rem;
+  background: var(--card, #fff); border-bottom: 1px solid var(--line, #d7dce8);
+  font-family: var(--sans, system-ui, sans-serif); }
+.site-nav-brand { font-weight: 700; color: var(--ink, #171a2b); text-decoration: none;
+  letter-spacing: .02em; }
+.site-nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.site-nav-links a { color: var(--muted, #5b6478); text-decoration: none; font-size: .92rem; }
+.site-nav-links a:hover { color: var(--accent, #3b4cca); text-decoration: underline; }
+.site-nav-links a[aria-current="page"] { color: var(--accent, #3b4cca); font-weight: 600; }
+@media print { .site-nav { display: none !important; } }
 </style>
 </head>
 <body>
+
+<nav class="site-nav" aria-label="Site">
+  <span class="site-nav-brand">🛰️ Ground Control</span>
+  <span class="site-nav-links">
+    <a href="book/handbook.html">Handbook</a>
+    <a href="book/reference.html">Reference</a>
+    <a href="https://github.com/malikb0/ground-control-dbt">GitHub</a>
+  </span>
+</nav>
 
 <header>
   <p class="kicker">Ground Control · Mission Data Ops</p>
